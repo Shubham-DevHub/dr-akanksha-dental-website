@@ -19,7 +19,6 @@ export default function ContactSection() {
     treatment: 'General Consultation',
     message: ''
   });
-  const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(null);
@@ -31,35 +30,6 @@ export default function ContactSection() {
     setLoading(true);
     setError(null);
 
-    let documentUrl = null;
-    let fileName = null;
-    let fileType = null;
-
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        setError('File size must be less than 5MB');
-        setLoading(false);
-        return;
-      }
-      
-      const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '');
-      const filePath = `${user.id}/${Date.now()}_${safeName}`;
-      
-      const { error: uploadError } = await supabase.storage
-        .from('appointment-files')
-        .upload(filePath, file);
-        
-      if (uploadError) {
-        setError('File upload failed: ' + uploadError.message);
-        setLoading(false);
-        return;
-      }
-      
-      documentUrl = filePath;
-      fileName = file.name;
-      fileType = file.type;
-    }
-
     const { error: insertError } = await supabase.from('appointments').insert([
       {
         user_id: user.id,
@@ -70,10 +40,7 @@ export default function ContactSection() {
         preferred_time: formData.time,
         treatment: formData.treatment,
         message: formData.message,
-        status: 'pending',
-        document_url: documentUrl,
-        file_name: fileName,
-        file_type: fileType
+        status: 'pending'
       }
     ]);
 
@@ -92,10 +59,6 @@ export default function ContactSection() {
         treatment: 'General Consultation',
         message: ''
       });
-      setFile(null);
-      if (document.getElementById('document')) {
-        document.getElementById('document').value = '';
-      }
     }
     
     setLoading(false);
@@ -144,14 +107,14 @@ export default function ContactSection() {
               </span>
               <div>
                 <h3 className="font-display text-lg font-bold text-foreground">Location</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Maharashtra, India</p>
+                <p className="mt-1 text-sm text-muted-foreground">Shop No. 2/3, Suvarnakar Samaj, Raigad Chowk, Pawan Nagar, Nashik, Maharashtra 422008</p>
               </div>
             </div>
           </div>
 
           <div className="mt-12 flex flex-wrap gap-4">
             <a 
-              href="https://wa.me/917211184448?text=Hello,%20I%20want%20to%20book%20a%20dental%20consultation." 
+              href="https://wa.me/918668521547?text=Hello,%20I%20want%20to%20book%20a%20dental%20consultation." 
               target="_blank" 
               rel="noopener noreferrer" 
               className="inline-flex items-center gap-2 rounded-xl bg-green-500/10 px-5 py-3 text-sm font-semibold text-green-600 transition-colors hover:bg-green-500/20"
@@ -159,13 +122,13 @@ export default function ContactSection() {
               WhatsApp Us
             </a>
             <a 
-              href="tel:+917211184448" 
+              href="tel:+918668521547" 
               className="inline-flex items-center gap-2 rounded-xl bg-blue-500/10 px-5 py-3 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-500/20"
             >
               Call Us
             </a>
             <a 
-              href="mailto:info@platinumsniles.com" 
+              href="mailto:info@ankurdental.com" 
               className="inline-flex items-center gap-2 rounded-xl bg-orange-500/10 px-5 py-3 text-sm font-semibold text-orange-600 transition-colors hover:bg-orange-500/20"
             >
               Email Us
@@ -264,22 +227,9 @@ export default function ContactSection() {
                     </div>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-2 mb-6">
                     <label htmlFor="message" className="text-sm font-medium text-foreground">Message (Optional)</label>
                     <textarea id="message" value={formData.message} onChange={handleChange} rows={3} className="w-full resize-none rounded-xl border border-border/60 bg-background/50 px-4 py-3.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:bg-background" placeholder="How can we help you?" disabled={loading}></textarea>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <label htmlFor="document" className="text-sm font-medium text-foreground">Upload Document (Optional)</label>
-                    <input 
-                      type="file" 
-                      id="document" 
-                      accept=".pdf,.jpg,.jpeg,.png"
-                      onChange={(e) => setFile(e.target.files[0])} 
-                      className="w-full rounded-xl border border-border/60 bg-background/50 px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:bg-background file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20 cursor-pointer" 
-                      disabled={loading} 
-                    />
-                    <p className="text-xs text-muted-foreground mt-1">Supported formats: PDF, JPG, PNG. Max size: 5MB.</p>
                   </div>
                   
                   <button type="submit" disabled={loading} className="btn-glow inline-flex w-full items-center justify-center gap-2 rounded-xl gradient-blue px-6 py-4 text-sm font-medium text-white shadow-soft disabled:opacity-70">

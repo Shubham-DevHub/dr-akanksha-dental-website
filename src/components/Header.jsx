@@ -56,11 +56,11 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 transition-all duration-500 py-5 bg-background/80 backdrop-blur-md border-b border-border/40">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
-        <Link aria-label="PLATINUM SMILE" className="flex items-center gap-3 py-3 active" to="/">
-          <img src="/platinum-smile.jpg" alt="PLATINUM SMILE logo" className="h-10 w-10 rounded-full object-cover shadow-glow" />
+        <Link aria-label="Ankur Dental Clinic" className="flex items-center gap-3 py-3 active" to="/">
+          <img src="/platinum-smile.jpg" alt="Ankur Dental Clinic logo" className="h-10 w-10 rounded-full object-cover shadow-glow" />
           <span className="flex flex-col leading-tight">
-            <span className="font-display text-base tracking-widest font-bold text-foreground uppercase">PLATINUM SMILE</span>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground font-semibold">Dental Clinic</span>
+            <span className="font-display text-base tracking-widest font-bold text-foreground uppercase">ANKUR DENTAL CLINIC</span>
+            <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground font-semibold">Dr. Akanksha Auti</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
@@ -94,9 +94,9 @@ export default function Header() {
         }`}
       >
         <div className="flex items-center justify-between p-5">
-          <Link aria-label="PLATINUM SMILE" className="flex items-center gap-3" to="/">
-            <img src="/platinum-smile.jpg" alt="PLATINUM SMILE logo" className="h-10 w-10 rounded-full object-cover shadow-glow" />
-            <span className="font-display text-base tracking-widest font-bold text-foreground uppercase">PLATINUM SMILE</span>
+          <Link aria-label="Ankur Dental Clinic" className="flex items-center gap-3" to="/">
+            <img src="/platinum-smile.jpg" alt="Ankur Dental Clinic logo" className="h-10 w-10 rounded-full object-cover shadow-glow" />
+            <span className="font-display text-base tracking-widest font-bold text-foreground uppercase">ANKUR DENTAL CLINIC</span>
           </Link>
           <button 
             onClick={() => setIsMobileMenuOpen(false)}

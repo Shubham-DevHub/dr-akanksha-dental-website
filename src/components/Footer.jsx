@@ -34,13 +34,13 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:pr-8">
             <a href="#" className="inline-block font-display text-xl font-bold text-foreground">
-              Dr. Akanksha Auti <span className="block text-sm font-medium text-primary">Dental Care</span>
+              Ankur Dental Clinic
             </a>
             <p className="mt-4 text-sm font-semibold text-foreground">
-              Advanced Dental Care With Precision &amp; Compassion
+              Advanced Dental Care With Precision, Compassion &amp; Modern Technology
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              A modern dental care practice in Maharashtra providing specialized Oral &amp; Maxillofacial Surgery, Dental Implant solutions, and personalized treatment with a focus on safety, comfort, and long-term oral health.
+              Ankur Dental Clinic provides advanced dental care, oral surgery, dental implants, and maxillofacial treatments with a patient-first approach focused on safety, comfort, and long-term oral health.
             </p>
           </div>
 
@@ -82,19 +82,20 @@ export default function Footer() {
               
               <div className="pt-2 border-t border-border/50">
                 <p className="font-bold text-foreground">Visit</p>
-                <p className="text-muted-foreground">Maharashtra, India</p>
+                <p className="text-muted-foreground">Shop No. 2/3, Suvarnakar Samaj, Raigad Chowk</p>
+                <p className="text-muted-foreground">Pawan Nagar, Nashik, Maharashtra 422008</p>
               </div>
 
               <div className="pt-2 border-t border-border/50">
-                <p className="font-bold text-foreground">Appointment</p>
+                <p className="font-bold text-foreground">Contact &amp; Appointment</p>
+                <p className="text-muted-foreground">+91 86685 21547</p>
                 <a href="#contact" onClick={(e) => handleScroll(e, '#contact')} className="text-primary hover:underline">Book Consultation</a>
               </div>
 
               <div className="pt-2 border-t border-border/50">
                 <p className="font-bold text-foreground">Working Hours</p>
-                <p className="text-muted-foreground">Monday – Saturday</p>
-                <p className="text-muted-foreground">9:00 AM – 2:00 PM</p>
-                <p className="text-muted-foreground">4:30 PM – 8:30 PM</p>
+                <p className="text-muted-foreground">Mon–Sat: 9:00 AM – 9:30 PM</p>
+                <p className="text-muted-foreground">Sun: 10:00 AM – 9:00 PM</p>
               </div>
             </div>
           </div>
@@ -104,7 +105,7 @@ export default function Footer() {
         {/* Footer Bottom */}
         <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-border/40 pt-8 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © 2026 Dr. Akanksha Auti. All rights reserved. <br className="sm:hidden" />
+            © 2026 Ankur Dental Clinic. All rights reserved. <br className="sm:hidden" />
             <span className="hidden sm:inline"> | </span> Crafted with care for confident smiles.
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">

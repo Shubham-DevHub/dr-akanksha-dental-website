@@ -61,7 +61,7 @@ export default function HeroSection() {
         </div>
         <div className="relative md:col-span-5">
           <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-[2rem] shadow-luxe">
-            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&h=600&fit=crop" alt="Dr. Janki Matroja, MDS, Periodontist" className="h-full w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&h=600&fit=crop" alt="Dr. Akanksha Auti, MDS, Oral Surgeon" className="h-full w-full object-cover" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/30 via-transparent to-transparent"></div>
           </div>
           <div className="float-slow absolute -left-4 top-10 hidden rounded-2xl glass px-4 py-3 shadow-soft md:flex md:items-center md:gap-3 text-foreground">

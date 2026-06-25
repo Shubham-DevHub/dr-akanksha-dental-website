@@ -9,7 +9,7 @@ export default function FeaturesSection() {
             <Award className="h-4 w-4 text-primary" />
           </span>
           <div className="leading-tight">
-            <div className="text-sm font-medium text-foreground">Specialist Surgeon</div>
+            <div className="text-sm font-medium text-foreground">Specialist Care</div>
             <div className="text-xs text-muted-foreground">Oral & Maxillofacial</div>
           </div>
         </div>
@@ -19,7 +19,7 @@ export default function FeaturesSection() {
           </span>
           <div className="leading-tight">
             <div className="text-sm font-medium text-foreground">Implant Dentistry</div>
-            <div className="text-xs text-muted-foreground">Advanced knowledge</div>
+            <div className="text-xs text-muted-foreground">Advanced solutions</div>
           </div>
         </div>
         <div className="reveal flex items-center gap-3">
@@ -36,8 +36,8 @@ export default function FeaturesSection() {
             <ShieldCheck className="h-4 w-4 text-primary" />
           </span>
           <div className="leading-tight">
-            <div className="text-sm font-medium text-foreground">Safety & Hygiene</div>
-            <div className="text-xs text-muted-foreground">Highest standards</div>
+            <div className="text-sm font-medium text-foreground">Strict Sterilization</div>
+            <div className="text-xs text-muted-foreground">Highest protocols</div>
           </div>
         </div>
         <div className="reveal flex items-center gap-3">
@@ -45,8 +45,8 @@ export default function FeaturesSection() {
             <Sparkles className="h-4 w-4 text-primary" />
           </span>
           <div className="leading-tight">
-            <div className="text-sm font-medium text-foreground">Modern Techniques</div>
-            <div className="text-xs text-muted-foreground">Advanced dentistry</div>
+            <div className="text-sm font-medium text-foreground">Modern Technology</div>
+            <div className="text-xs text-muted-foreground">Advanced equipment</div>
           </div>
         </div>
         <div className="reveal flex items-center gap-3">
@@ -54,8 +54,8 @@ export default function FeaturesSection() {
             <HeartHandshake className="h-4 w-4 text-primary" />
           </span>
           <div className="leading-tight">
-            <div className="text-sm font-medium text-foreground">Patient Comfort</div>
-            <div className="text-xs text-muted-foreground">Our top priority</div>
+            <div className="text-sm font-medium text-foreground">Patient-Focused</div>
+            <div className="text-xs text-muted-foreground">Comfort and care</div>
           </div>
         </div>
       </div>

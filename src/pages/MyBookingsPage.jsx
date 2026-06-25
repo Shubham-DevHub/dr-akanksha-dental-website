@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
-import { Loader2, RefreshCw, Calendar, Clock, AlertCircle, CheckCircle2, XCircle, Activity, Stethoscope, Paperclip } from 'lucide-react';
+import { Loader2, RefreshCw, Calendar, Clock, AlertCircle, CheckCircle2, XCircle, Activity, Stethoscope } from 'lucide-react';
 
 export default function MyBookingsPage() {
   const { user } = useAuth();
@@ -46,23 +46,6 @@ export default function MyBookingsPage() {
       alert('Failed to cancel appointment: ' + updateError.message);
     } else {
       fetchAppointments();
-    }
-  };
-
-  const handleDownload = async (path, filename) => {
-    try {
-      const { data, error } = await supabase.storage
-        .from('appointment-files')
-        .createSignedUrl(path, 60);
-      if (error) throw error;
-      
-      const link = document.createElement('a');
-      link.href = data.signedUrl;
-      link.download = filename || 'document';
-      link.target = '_blank';
-      link.click();
-    } catch (err) {
-      alert('Error downloading file: ' + err.message);
     }
   };
 
@@ -157,22 +140,6 @@ export default function MyBookingsPage() {
                     )}
                   </div>
                   
-                  {appt.document_url && (
-                    <div className="mt-2 flex items-center gap-3 rounded-xl bg-primary/5 p-3 border border-primary/10 w-fit">
-                      <div className="rounded-lg bg-primary/10 p-2 text-primary">
-                        <Paperclip className="h-4 w-4" />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-sm font-medium text-foreground">{appt.file_name}</span>
-                        <button 
-                          onClick={() => handleDownload(appt.document_url, appt.file_name)}
-                          className="text-xs font-semibold text-primary hover:underline text-left mt-0.5"
-                        >
-                          View Document
-                        </button>
-                      </div>
-                    </div>
-                  )}
                   <p className="text-xs text-muted-foreground mt-4">
                     Requested on {new Date(appt.created_at).toLocaleString()}
                   </p>

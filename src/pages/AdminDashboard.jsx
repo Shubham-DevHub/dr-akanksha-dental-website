@@ -259,23 +259,6 @@ export default function AdminDashboard() {
     // Context handles redirect via AdminLogin or ProtectedRoute
   };
 
-  const handleDownload = async (path, filename) => {
-    try {
-      const { data, error } = await supabase.storage
-        .from('appointment-files')
-        .createSignedUrl(path, 60);
-      if (error) throw error;
-      
-      const link = document.createElement('a');
-      link.href = data.signedUrl;
-      link.download = filename || 'document';
-      link.target = '_blank';
-      link.click();
-    } catch (err) {
-      alert('Error downloading file: ' + err.message);
-    }
-  };
-
   const getStatusBadge = (status) => {
     switch (status) {
       case 'pending': return <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-500"><AlertCircle className="h-3 w-3" /> Pending</span>;
@@ -543,7 +526,6 @@ export default function AdminDashboard() {
                                 <th className="px-6 py-4 font-semibold">ID</th>
                                 <th className="px-6 py-4 font-semibold">Patient</th>
                                 <th className="px-6 py-4 font-semibold">Treatment</th>
-                                <th className="px-6 py-4 font-semibold">Docs</th>
                                 <th className="px-6 py-4 font-semibold">Schedule</th>
                                 <th className="px-6 py-4 font-semibold">Status</th>
                                 <th className="px-6 py-4 font-semibold text-right">Actions</th>
@@ -555,9 +537,6 @@ export default function AdminDashboard() {
                                   <td className="px-6 py-4 font-mono text-xs">{appt.id.split('-')[0]}</td>
                                   <td className="px-6 py-4 font-medium text-foreground">{appt.patient_name}</td>
                                   <td className="px-6 py-4">{appt.treatment}</td>
-                                  <td className="px-6 py-4">
-                                    {appt.document_url ? <Paperclip className="h-4 w-4 text-primary" title="Has attachment" /> : <span className="text-muted-foreground">-</span>}
-                                  </td>
                                   <td className="px-6 py-4">
                                     <div className="text-foreground">{new Date(appt.appointment_date).toLocaleDateString()}</div>
                                     <div className="text-xs text-muted-foreground mt-0.5">{appt.preferred_time.split(' ')[0]}</div>
@@ -881,26 +860,6 @@ export default function AdminDashboard() {
                     <p className="text-sm text-muted-foreground">Patient Message / Notes</p>
                     <div className="mt-2 rounded-lg border border-border/40 bg-background/50 p-3 text-sm text-foreground">
                       {viewBooking.message}
-                    </div>
-                  </div>
-                )}
-                
-                {viewBooking.document_url && (
-                  <div>
-                    <p className="text-sm text-muted-foreground flex items-center gap-2 mb-2"><Paperclip className="h-3 w-3" /> Attached Document</p>
-                    <div className="flex items-center justify-between rounded-lg border border-border/40 bg-background/50 p-3">
-                      <div className="flex items-center gap-3">
-                        <div className="rounded bg-primary/10 p-2 text-primary">
-                          <Paperclip className="h-4 w-4" />
-                        </div>
-                        <span className="text-sm font-medium text-foreground">{viewBooking.file_name}</span>
-                      </div>
-                      <button 
-                        onClick={() => handleDownload(viewBooking.document_url, viewBooking.file_name)}
-                        className="flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20"
-                      >
-                        <Download className="h-3 w-3" /> View / Download
-                      </button>
                     </div>
                   </div>
                 )}
