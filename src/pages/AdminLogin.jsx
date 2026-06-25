@@ -77,7 +77,7 @@ export default function AdminLogin() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-xl border border-border/60 bg-background/50 py-3.5 pl-11 pr-4 text-sm text-foreground outline-none transition-colors focus:border-primary focus:bg-background" 
-                  placeholder="admin@example.com" 
+                  placeholder="admin3236@gmail.com" 
                   disabled={loading}
                 />
               </div>

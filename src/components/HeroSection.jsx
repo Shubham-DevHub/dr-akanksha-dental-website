@@ -36,11 +36,11 @@ export default function HeroSection() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             Providing specialized oral surgery, dental implant solutions, and maxillofacial treatments with advanced techniques and patient-focused care.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#contact" onClick={(e) => handleScroll(e, '#contact')} className="btn-glow inline-flex items-center gap-2 rounded-full gradient-blue px-7 py-3.5 text-sm font-medium shadow-soft text-white">
+          <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-center gap-3">
+            <a href="#contact" onClick={(e) => handleScroll(e, '#contact')} className="btn-glow inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full gradient-blue px-7 py-3.5 text-sm font-medium shadow-soft text-white">
               Book Appointment <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#services" onClick={(e) => handleScroll(e, '#services')} className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/60 px-7 py-3.5 text-sm font-medium backdrop-blur transition hover:bg-foreground/5 text-foreground">
+            <a href="#services" onClick={(e) => handleScroll(e, '#services')} className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-foreground/15 bg-background/60 px-7 py-3.5 text-sm font-medium backdrop-blur transition hover:bg-foreground/5 text-foreground">
               Explore Treatments
             </a>
           </div>

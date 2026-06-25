@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import UserMenu from './UserMenu';
@@ -7,6 +7,17 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMobileMenuOpen]);
 
   const handleNavClick = (e, hash) => {
     e.preventDefault();
@@ -103,9 +114,13 @@ export default function Header() {
           <a href="#gallery" onClick={(e) => handleNavClick(e, '#gallery')} className="text-2xl font-display font-medium text-foreground">Results</a>
           <a href="#faq" onClick={(e) => handleNavClick(e, '#faq')} className="text-2xl font-display font-medium text-foreground">FAQ</a>
           <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="text-2xl font-display font-medium text-foreground">Contact</a>
-          <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="btn-glow mt-4 inline-flex items-center rounded-full gradient-blue px-8 py-4 text-base font-medium shadow-soft text-white">
-            Book Appointment
-          </a>
+          
+          <div className="mt-4 flex flex-col items-center gap-4">
+            <UserMenu />
+            <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="btn-glow inline-flex w-full min-w-[200px] justify-center items-center rounded-full gradient-blue px-8 py-4 text-base font-medium shadow-soft text-white">
+              Book Appointment
+            </a>
+          </div>
         </nav>
       </div>
     </header>

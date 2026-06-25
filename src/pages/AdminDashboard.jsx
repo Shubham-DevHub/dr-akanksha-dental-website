@@ -60,8 +60,10 @@ export default function AdminDashboard() {
       .order('created_at', { ascending: false });
 
     if (error) {
+      console.error('Fetch error:', error);
       toast.error('Failed to load bookings: ' + error.message);
     } else {
+      console.log(`Fetch success: ${data?.length || 0} records returned.`);
       setAppointments(data || []);
       if (isRefresh) toast.success('Data refreshed successfully');
     }
@@ -71,8 +73,19 @@ export default function AdminDashboard() {
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line
     fetchAppointments();
+
+    const subscription = supabase
+      .channel('public:appointments')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'appointments' }, (payload) => {
+        console.log('Realtime update received for appointments:', payload);
+        fetchAppointments();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(subscription);
+    };
   }, [fetchAppointments]);
 
   // Filtered Appointments
@@ -465,77 +478,127 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  {/* Table */}
-                  <div className="rounded-2xl border border-border/60 bg-card overflow-hidden">
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-sm text-muted-foreground">
-                        <thead className="bg-muted/50 text-xs uppercase text-foreground">
-                          <tr>
-                            <th className="px-6 py-4 font-semibold">ID</th>
-                            <th className="px-6 py-4 font-semibold">Patient</th>
-                            <th className="px-6 py-4 font-semibold">Treatment</th>
-                            <th className="px-6 py-4 font-semibold">Docs</th>
-                            <th className="px-6 py-4 font-semibold">Schedule</th>
-                            <th className="px-6 py-4 font-semibold">Status</th>
-                            <th className="px-6 py-4 font-semibold text-right">Actions</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-border/50">
-                          {filteredAppointments.length === 0 ? (
-                            <tr>
-                              <td colSpan="6" className="px-6 py-12 text-center text-muted-foreground">
-                                No bookings found matching your filters.
-                              </td>
-                            </tr>
-                          ) : (
-                            filteredAppointments.map(appt => (
-                              <tr key={appt.id} className="hover:bg-muted/30">
-                                <td className="px-6 py-4 font-mono text-xs">{appt.id.split('-')[0]}</td>
-                                <td className="px-6 py-4 font-medium text-foreground">{appt.patient_name}</td>
-                                <td className="px-6 py-4">{appt.treatment}</td>
-                                <td className="px-6 py-4">
-                                  {appt.document_url ? <Paperclip className="h-4 w-4 text-primary" title="Has attachment" /> : <span className="text-muted-foreground">-</span>}
-                                </td>
-                                <td className="px-6 py-4">
-                                  <div className="text-foreground">{new Date(appt.appointment_date).toLocaleDateString()}</div>
-                                  <div className="text-xs text-muted-foreground mt-0.5">{appt.preferred_time.split(' ')[0]}</div>
-                                </td>
-                                <td className="px-6 py-4">{getStatusBadge(appt.status)}</td>
-                                <td className="px-6 py-4 text-right">
-                                  <div className="flex items-center justify-end gap-1">
-                                    <button onClick={() => { setViewBooking(appt); setIsEditMode(false); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground" title="View Details">
-                                      <Eye className="h-4 w-4" />
-                                    </button>
-                                    <button onClick={() => { setViewBooking(appt); setIsEditMode(true); setEditFormData(appt); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground" title="Edit Booking">
-                                      <Edit3 className="h-4 w-4" />
-                                    </button>
-                                    {appt.status === 'pending' && (
-                                      <>
-                                        <button onClick={() => handleStatusChange(appt.id, 'approved')} className="rounded-md p-1.5 text-green-500 hover:bg-green-500/10" title="Approve">
-                                          <CheckCircle2 className="h-4 w-4" />
-                                        </button>
-                                        <button onClick={() => handleStatusChange(appt.id, 'rejected')} className="rounded-md p-1.5 text-red-500 hover:bg-red-500/10" title="Reject">
-                                          <XCircle className="h-4 w-4" />
-                                        </button>
-                                      </>
-                                    )}
-                                    {appt.status === 'approved' && (
-                                      <button onClick={() => handleStatusChange(appt.id, 'completed')} className="rounded-md p-1.5 text-blue-500 hover:bg-blue-500/10" title="Mark Completed">
-                                        <Activity className="h-4 w-4" />
-                                      </button>
-                                    )}
-                                    <button onClick={() => setDeleteModalId(appt.id)} className="rounded-md p-1.5 text-red-500 hover:bg-red-500/10" title="Delete">
-                                      <Trash2 className="h-4 w-4" />
-                                    </button>
-                                  </div>
-                                </td>
-                              </tr>
-                            ))
-                          )}
-                        </tbody>
-                      </table>
+                  {/* Responsive Data View */}
+                  {filteredAppointments.length === 0 ? (
+                    <div className="rounded-2xl border border-border/60 bg-card p-12 text-center text-muted-foreground">
+                      No bookings found matching your filters.
                     </div>
-                  </div>
+                  ) : (
+                    <>
+                      {/* Mobile Cards View (Hidden on md+) */}
+                      <div className="grid grid-cols-1 gap-4 md:hidden">
+                        {filteredAppointments.map(appt => (
+                          <div key={appt.id} className="rounded-2xl border border-border/60 bg-card p-5 space-y-4 shadow-sm">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono text-xs text-muted-foreground">#{appt.id.split('-')[0]}</span>
+                              {getStatusBadge(appt.status)}
+                            </div>
+                            
+                            <div>
+                              <h4 className="font-display font-bold text-foreground">{appt.patient_name}</h4>
+                              <p className="text-sm text-muted-foreground mt-1">{appt.treatment}</p>
+                            </div>
+                            
+                            <div className="flex items-center justify-between text-sm">
+                              <div className="text-foreground">{new Date(appt.appointment_date).toLocaleDateString()}</div>
+                              <div className="text-muted-foreground">{appt.preferred_time.split(' ')[0]}</div>
+                            </div>
+
+                            <div className="flex items-center gap-2 border-t border-border/60 pt-4 mt-2">
+                              <button onClick={() => { setViewBooking(appt); setIsEditMode(false); }} className="flex-1 rounded-lg bg-muted/50 py-2 text-sm font-medium hover:bg-muted" title="View Details">
+                                View
+                              </button>
+                              <button onClick={() => { setViewBooking(appt); setIsEditMode(true); setEditFormData(appt); }} className="rounded-lg bg-muted/50 p-2 hover:bg-muted" title="Edit Booking">
+                                <Edit3 className="h-4 w-4" />
+                              </button>
+                              {appt.status === 'pending' && (
+                                <>
+                                  <button onClick={() => handleStatusChange(appt.id, 'approved')} className="rounded-lg bg-green-500/10 p-2 text-green-500 hover:bg-green-500/20" title="Approve">
+                                    <CheckCircle2 className="h-4 w-4" />
+                                  </button>
+                                  <button onClick={() => handleStatusChange(appt.id, 'rejected')} className="rounded-lg bg-red-500/10 p-2 text-red-500 hover:bg-red-500/20" title="Reject">
+                                    <XCircle className="h-4 w-4" />
+                                  </button>
+                                </>
+                              )}
+                              {appt.status === 'approved' && (
+                                <button onClick={() => handleStatusChange(appt.id, 'completed')} className="rounded-lg bg-blue-500/10 p-2 text-blue-500 hover:bg-blue-500/20" title="Mark Completed">
+                                  <Activity className="h-4 w-4" />
+                                </button>
+                              )}
+                              <button onClick={() => setDeleteModalId(appt.id)} className="rounded-lg bg-red-500/10 p-2 text-red-500 hover:bg-red-500/20" title="Delete">
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Desktop Table View (Hidden on mobile) */}
+                      <div className="hidden md:block rounded-2xl border border-border/60 bg-card overflow-hidden">
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-sm text-muted-foreground">
+                            <thead className="bg-muted/50 text-xs uppercase text-foreground">
+                              <tr>
+                                <th className="px-6 py-4 font-semibold">ID</th>
+                                <th className="px-6 py-4 font-semibold">Patient</th>
+                                <th className="px-6 py-4 font-semibold">Treatment</th>
+                                <th className="px-6 py-4 font-semibold">Docs</th>
+                                <th className="px-6 py-4 font-semibold">Schedule</th>
+                                <th className="px-6 py-4 font-semibold">Status</th>
+                                <th className="px-6 py-4 font-semibold text-right">Actions</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-border/50">
+                              {filteredAppointments.map(appt => (
+                                <tr key={appt.id} className="hover:bg-muted/30">
+                                  <td className="px-6 py-4 font-mono text-xs">{appt.id.split('-')[0]}</td>
+                                  <td className="px-6 py-4 font-medium text-foreground">{appt.patient_name}</td>
+                                  <td className="px-6 py-4">{appt.treatment}</td>
+                                  <td className="px-6 py-4">
+                                    {appt.document_url ? <Paperclip className="h-4 w-4 text-primary" title="Has attachment" /> : <span className="text-muted-foreground">-</span>}
+                                  </td>
+                                  <td className="px-6 py-4">
+                                    <div className="text-foreground">{new Date(appt.appointment_date).toLocaleDateString()}</div>
+                                    <div className="text-xs text-muted-foreground mt-0.5">{appt.preferred_time.split(' ')[0]}</div>
+                                  </td>
+                                  <td className="px-6 py-4">{getStatusBadge(appt.status)}</td>
+                                  <td className="px-6 py-4 text-right">
+                                    <div className="flex items-center justify-end gap-1">
+                                      <button onClick={() => { setViewBooking(appt); setIsEditMode(false); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground" title="View Details">
+                                        <Eye className="h-4 w-4" />
+                                      </button>
+                                      <button onClick={() => { setViewBooking(appt); setIsEditMode(true); setEditFormData(appt); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground" title="Edit Booking">
+                                        <Edit3 className="h-4 w-4" />
+                                      </button>
+                                      {appt.status === 'pending' && (
+                                        <>
+                                          <button onClick={() => handleStatusChange(appt.id, 'approved')} className="rounded-md p-1.5 text-green-500 hover:bg-green-500/10" title="Approve">
+                                            <CheckCircle2 className="h-4 w-4" />
+                                          </button>
+                                          <button onClick={() => handleStatusChange(appt.id, 'rejected')} className="rounded-md p-1.5 text-red-500 hover:bg-red-500/10" title="Reject">
+                                            <XCircle className="h-4 w-4" />
+                                          </button>
+                                        </>
+                                      )}
+                                      {appt.status === 'approved' && (
+                                        <button onClick={() => handleStatusChange(appt.id, 'completed')} className="rounded-md p-1.5 text-blue-500 hover:bg-blue-500/10" title="Mark Completed">
+                                          <Activity className="h-4 w-4" />
+                                        </button>
+                                      )}
+                                      <button onClick={() => setDeleteModalId(appt.id)} className="rounded-md p-1.5 text-red-500 hover:bg-red-500/10" title="Delete">
+                                        <Trash2 className="h-4 w-4" />
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 
